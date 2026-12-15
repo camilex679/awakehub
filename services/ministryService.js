@@ -144,6 +144,34 @@ const approveMinistry = async (id) => {
     return ministry
 }
 
+
+const pendingMinistries = async () => {
+    return await Ministry.find({
+        status: "pending",
+        active: true
+    })
+}
+
+const rejectMinistry = async (id) => {
+    const ministry = await Ministry.findById(id)
+
+    if (!ministry) {
+        const error = new Error("Ministério não encontrado")
+        error.statusCode = 404
+        throw error
+    }
+
+    if (ministry.status !== "pending") {
+        const error = new Error("Este ministério não está pendente")
+        error.statusCode = 400
+        throw error
+    }
+
+    ministry.status = "rejected"
+    await ministry.save()
+
+    return ministry
+}
 export default {
 
     registerMinistry,
@@ -152,7 +180,9 @@ export default {
     myMinistry,
     updateMinistries,
     deleteMinistry,
-    approveMinistry
+    approveMinistry,
+    pendingMinistries,
+    rejectMinistry
 
 
 }

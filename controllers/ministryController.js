@@ -97,11 +97,38 @@ const deleteMinistry = async (req, res, next) => {
 }
 
 const approveMinistry = async (req, res, next) => {
-
     try {
-        const ministry = await ministry
+        const ministry = await ministryService.approveMinistry(req.params.id)
 
+        return res.status(200).json({
+            message: "Ministério aprovado com sucesso",
+            data: ministry
+        })
+    } catch (error) {
+        next(error)
+    }
+}
 
+const pendingMinistries = async (req, res, next) => {
+    try {
+        const ministries = await ministryService.pendingMinistries()
+
+        return res.status(200).json({
+            message: "Ministérios pendentes encontrados com sucesso",
+            data: ministries
+        })
+    } catch (error) {
+        next(error)
+    }
+}
+const rejectMinistry = async (req, res, next) => {
+    try {
+        const ministry = await ministryService.rejectMinistry(req.params.id)
+
+        return res.status(200).json({
+            message: "Ministério rejeitado com sucesso",
+            data: ministry
+        })
     } catch (error) {
         next(error)
     }
@@ -115,6 +142,9 @@ export default {
     myMinistry,
     updateMinistries,
     deleteMinistry,
-    approveMinistry
+    approveMinistry,
+    pendingMinistries,
+    rejectMinistry
+
 
 }
