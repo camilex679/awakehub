@@ -1,27 +1,22 @@
 import ministryService from "../services/ministryService.js"
-import User from "../models/User.js"
 
 const registerMinistry = async (req, res, next) => {
-
     try {
-        const ministry = await ministryService.registerMinistry(req.body)
+        const ministry = await ministryService.registerMinistry(req.body, req.user._id)
 
-        res.status(200).json({
+        res.status(201).json({
             message: "Ministério registrado com sucesso",
             data: ministry
         })
 
-
     } catch (error) {
         next(error)
     }
-
 }
 
 const approvedMinistries = async (req, res, next) => {
-
     try {
-        const ministries = await ministryService.approvedMinistries(req.params.id)
+        const ministries = await ministryService.approvedMinistries()
 
         res.status(200).json({
             message: "Ministérios encontrados com sucesso",
@@ -35,9 +30,7 @@ const approvedMinistries = async (req, res, next) => {
 
 const showByName = async (req, res, next) => {
     try {
-        const ministry = await ministryService.showByName(
-            req.params.name
-        )
+        const ministry = await ministryService.ministryByName(req.params.name)
 
         res.status(200).json({
             message: "Ministério encontrado com sucesso",
@@ -50,32 +43,32 @@ const showByName = async (req, res, next) => {
 }
 
 const myMinistry = async (req, res, next) => {
-
     try {
-        const ministry = await ministryService.myMinistry(
-            req.params.id
-        )
+        const ministry = await ministryService.ministryByResponsible(req.user._id)
 
         res.status(200).json({
-            message: "Ministério encontrado com sucesso",
+            message: "Ministérios encontrados com sucesso",
             data: ministry
         })
 
     } catch (error) {
         next(error)
     }
-
 }
 
 const updateMinistries = async (req, res, next) => {
     try {
-        const ministry = await ministryService.updateMinistries(req.params.id, req.body)
+        const ministry = await ministryService.updateMinistries(
+            req.params.id,
+            req.body,
+            req.user._id,
+            req.user.role
+        )
 
         res.status(200).json({
             message: "Ministério atualizado com sucesso",
             data: ministry
         })
-
 
     } catch (error) {
         next(error)
@@ -87,7 +80,7 @@ const deleteMinistry = async (req, res, next) => {
         const ministry = await ministryService.deleteMinistry(req.params.id)
 
         res.status(200).json({
-            message: "Ministério deletado com sucesso",
+            message: "Ministério desativado com sucesso",
             data: ministry
         })
 
@@ -100,10 +93,11 @@ const approveMinistry = async (req, res, next) => {
     try {
         const ministry = await ministryService.approveMinistry(req.params.id)
 
-        return res.status(200).json({
+        res.status(200).json({
             message: "Ministério aprovado com sucesso",
             data: ministry
         })
+
     } catch (error) {
         next(error)
     }
@@ -113,29 +107,31 @@ const pendingMinistries = async (req, res, next) => {
     try {
         const ministries = await ministryService.pendingMinistries()
 
-        return res.status(200).json({
+        res.status(200).json({
             message: "Ministérios pendentes encontrados com sucesso",
             data: ministries
         })
+
     } catch (error) {
         next(error)
     }
 }
+
 const rejectMinistry = async (req, res, next) => {
     try {
         const ministry = await ministryService.rejectMinistry(req.params.id)
 
-        return res.status(200).json({
+        res.status(200).json({
             message: "Ministério rejeitado com sucesso",
             data: ministry
         })
+
     } catch (error) {
         next(error)
     }
 }
 
 export default {
-
     registerMinistry,
     approvedMinistries,
     showByName,
@@ -145,6 +141,4 @@ export default {
     approveMinistry,
     pendingMinistries,
     rejectMinistry
-
-
 }

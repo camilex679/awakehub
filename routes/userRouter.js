@@ -1,14 +1,18 @@
 import express from "express"
 import userController from "../controllers/userController.js"
+import authMiddleware from "../middlewares/authMiddleware.js"
+import authorizeMiddleware from "../middlewares/authorizeMiddleware.js"
 
-const router  = express.Router()
+const router = express.Router()
 
+router.get("/", authMiddleware, authorizeMiddleware("admin"), userController.allUsers)
 
-router.get ("/", userController.allUsers),
-router.get ("/:id", userController.findUserById),
-router.get ("/:name/name", userController.findUserByName),
-router.put ("/:id/", userController.updateUser),
-router.delete ("/:id", userController.deleteUser)
+router.get("/:id", authMiddleware, authorizeMiddleware("admin"), userController.findUserById)
 
+router.get("/:name/name", authMiddleware, authorizeMiddleware("admin"), userController.findUserByName)
 
-export default router;
+router.put("/:id", authMiddleware, userController.updateUser)
+
+router.delete("/:id", authMiddleware, authorizeMiddleware("admin"), userController.deleteUser)
+
+export default router

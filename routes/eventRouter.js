@@ -1,4 +1,3 @@
-
 import express from "express"
 import eventController from "../controllers/eventController.js"
 import authMiddleware from "../middlewares/authMiddleware.js"

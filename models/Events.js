@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose"
 
 const EventsSchema = new mongoose.Schema(
@@ -53,18 +52,17 @@ const EventsSchema = new mongoose.Schema(
         ticketType: {
             type: String,
             required: true,
-            trim: true
+            enum: ["free", "paid"]
         },
 
         value: {
             type: Number,
-            required: false,
+            default: 0,
             min: 0
         },
 
         image: {
             type: String,
-            required: false,
             trim: true
         },
 

@@ -1,31 +1,27 @@
 import userService from "../services/userService.js"
 
 const allUsers = async (req, res, next) => {
-
     try {
-        const user = await userService.allUsers()
+        const users = await userService.allUsers()
 
-        res.status(200).json({
+        return res.status(200).json({
             message: "Usuários encontrados com sucesso",
-            total: user.length,
-            data: user
+            total: users.length,
+            data: users
         })
 
     } catch (error) {
         next(error)
-
     }
 }
 
 const findUserById = async (req, res, next) => {
-
     try {
         const user = await userService.findUserById(req.params.id)
 
-        res.status(200).json({
+        return res.status(200).json({
             message: "Usuário encontrado com sucesso",
             data: user
-
         })
 
     } catch (error) {
@@ -34,14 +30,13 @@ const findUserById = async (req, res, next) => {
 }
 
 const findUserByName = async (req, res, next) => {
-
     try {
-        const user = await userService.findUserByName(req.params.name)
+        const users = await userService.findUserByName(req.params.name)
 
-        res.status(200).json({
-            message: "Usuário encontrado com sucesso",
-            total: user.length,
-            data: user
+        return res.status(200).json({
+            message: "Usuários encontrados com sucesso",
+            total: users.length,
+            data: users
         })
 
     } catch (error) {
@@ -51,13 +46,17 @@ const findUserByName = async (req, res, next) => {
 
 const updateUser = async (req, res, next) => {
     try {
-        const user = await userService.updateUser(req.params.id, req.body)
+        const user = await userService.updateUser(
+            req.params.id,
+            req.body,
+            req.user._id,
+            req.user.role
+        )
 
-        res.status(200).json({
+        return res.status(200).json({
             message: "Usuário atualizado com sucesso",
             data: user
         })
-
 
     } catch (error) {
         next(error)
@@ -68,23 +67,17 @@ const deleteUser = async (req, res, next) => {
     try {
         const user = await userService.deleteUser(req.params.id)
 
-        res.status(200).json  ({
-            message: "Usuário deletado com sucesso",
+        return res.status(200).json({
+            message: "Usuário desativado com sucesso",
             data: user
         })
 
-        } catch (error) {
-            next(error)
-        }
+    } catch (error) {
+        next(error)
     }
-
-
-
-
-
+}
 
 export default {
-
     allUsers,
     findUserById,
     findUserByName,

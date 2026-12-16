@@ -1,12 +1,8 @@
-
 import eventService from "../services/eventService.js"
 
 const registerEvent = async (req, res, next) => {
     try {
-        const event = await eventService.registerEvent(
-            req.body,
-            req.user._id
-        )
+        const event = await eventService.registerEvent(req.body, req.user._id)
 
         res.status(201).json({
             message: "Evento cadastrado com sucesso",
@@ -60,7 +56,7 @@ const updateEvent = async (req, res, next) => {
     try {
         const event = await eventService.updateEvent(
             req.params.id,
-            { ...req.body },
+            req.body,
             req.user._id,
             req.user.role
         )

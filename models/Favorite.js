@@ -1,6 +1,6 @@
-  import mongoose from "mongoose"
+import mongoose from "mongoose"
 
-const FavoritesSchema = new mongoose.Schema(
+const favoriteSchema = new mongoose.Schema(
     {
         userId: {
             type: mongoose.Schema.Types.ObjectId,
@@ -12,17 +12,17 @@ const FavoritesSchema = new mongoose.Schema(
             type: mongoose.Schema.Types.ObjectId,
             ref: "Events",
             required: true
-        },
+        }
     },
     {
         collection: "favorites",
-        timestamps: true,
+        timestamps: true
     }
 )
 
-FavoritesSchema.index(
+favoriteSchema.index(
     { userId: 1, eventId: 1 },
     { unique: true }
 )
 
-export default mongoose.model("Favorites", FavoritesSchema)
+export default mongoose.model("Favorite", favoriteSchema)
