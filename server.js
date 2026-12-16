@@ -8,6 +8,7 @@ setServers([
 import express from "express"
 import dotenv from "dotenv"
 import connectDB from "./config/db.js"
+import cors from "cors"
 
 import authRouter from "./routes/authRouter.js"
 import userRouter from "./routes/userRouter.js"
@@ -21,6 +22,7 @@ dotenv.config()
 const app = express()
 const PORT = 3000
 
+app.user(cors())
 app.use(express.json())
 
 app.use("/auth", authRouter)
