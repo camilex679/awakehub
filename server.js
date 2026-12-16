@@ -18,6 +18,8 @@ import userRouter from "./routes/userRouter.js"
 
 import ministryRouter from "./routes/ministryRouter.js"
 
+import eventsRouter from "./routes/eventRouter.js"
+
 dotenv.config()
 
 const app = express()
@@ -27,7 +29,8 @@ app.use(express.json())
 
 app.use("/auth", authRouter),
 app.use("/users", userRouter),
-app.use("/ministry", ministryRouter)
+app.use("/ministry", ministryRouter),
+app.use("/events", eventsRouter)
 
 const startServer = async () => {
 
