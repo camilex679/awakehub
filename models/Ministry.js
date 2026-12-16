@@ -1,3 +1,4 @@
+
 import mongoose from "mongoose"
 
 const MinistriesSchema = new mongoose.Schema(
@@ -43,18 +44,16 @@ const MinistriesSchema = new mongoose.Schema(
 
         timeCult: {
             type: Array,
-            required: false,
-           
+            required: false
         },
 
         socialMidia: {
             type: Object,
-            required: false,
+            required: false
         },
 
-
         responsibleUser: {
-            type: String,
+            type: mongoose.Schema.Types.ObjectId,
             ref: "Users",
             required: true
         },
@@ -74,11 +73,11 @@ const MinistriesSchema = new mongoose.Schema(
         active: {
             type: Boolean,
             default: true
-        },
+        }
     },
     {
         collection: "ministries",
-        timestamps: true,
+        timestamps: true
     }
 )
 

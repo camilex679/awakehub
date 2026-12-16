@@ -1,3 +1,4 @@
+
 import mongoose from "mongoose"
 
 const EventsSchema = new mongoose.Schema(
@@ -16,7 +17,7 @@ const EventsSchema = new mongoose.Schema(
 
         date: {
             type: Date,
-            required: true,
+            required: true
         },
 
         time: {
@@ -44,7 +45,7 @@ const EventsSchema = new mongoose.Schema(
         },
 
         ministryId: {
-           type: mongoose.Schema.Types.ObjectId,
+            type: mongoose.Schema.Types.ObjectId,
             ref: "Ministries",
             required: true
         },
@@ -58,6 +59,7 @@ const EventsSchema = new mongoose.Schema(
         value: {
             type: Number,
             required: false,
+            min: 0
         },
 
         image: {
@@ -65,7 +67,7 @@ const EventsSchema = new mongoose.Schema(
             required: false,
             trim: true
         },
-    
+
         status: {
             type: String,
             enum: ["pending", "approved", "rejected"],
@@ -75,11 +77,11 @@ const EventsSchema = new mongoose.Schema(
         active: {
             type: Boolean,
             default: true
-        },
+        }
     },
     {
         collection: "events",
-        timestamps: true,
+        timestamps: true
     }
 )
 
