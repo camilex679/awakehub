@@ -2,7 +2,6 @@
 import express from "express"
 import eventController from "../controllers/eventController.js"
 import authMiddleware from "../middlewares/authMiddleware.js"
-import authorize from "../middlewares/authorizeMiddleware.js"
 import authorizeMiddleware from "../middlewares/authorizeMiddleware.js"
 
 const router = express.Router()
