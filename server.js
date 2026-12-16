@@ -22,7 +22,7 @@ dotenv.config()
 const app = express()
 const PORT = 3000
 
-app.user(cors())
+app.use(cors())
 app.use(express.json())
 
 app.use("/auth", authRouter)
